@@ -1,0 +1,29 @@
+/* Footer social icons. Colors come from the homepage tokens in home.css. */
+.social-links {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line, rgba(255, 255, 255, 0.1));
+  border-radius: 50%;
+  color: var(--muted, #9aa6bd);
+  transition: color 0.2s, border-color 0.2s, transform 0.2s;
+}
+.social-links a:hover,
+.social-links a:focus-visible {
+  color: var(--gold, #ffd700);
+  border-color: var(--gold, #ffd700);
+  transform: translateY(-2px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .social-links a { transition: none; }
+  .social-links a:hover,
+  .social-links a:focus-visible { transform: none; }
+}

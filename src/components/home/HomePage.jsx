@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeroLogo from './HeroLogo';
 import FeaturedBuild from '../FeaturedBuild';
+import SocialLinks from './SocialLinks';
 import { AnimatedBoltIcon, GoldCubeIcon, DeWittGLBIcon } from '../Services';
 import './home.css';
 
@@ -219,6 +220,7 @@ const HomePage = () => {
           <Link to="/fit">DeWhitt Fit</Link>
           <Link to="/login">Log In</Link>
         </nav>
+        <SocialLinks />
         <p>&copy; {new Date().getFullYear()} DeWhitt Designs. Built from scratch.</p>
       </footer>
     </div>
