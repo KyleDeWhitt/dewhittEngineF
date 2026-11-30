@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import HeroLogo from './HeroLogo';
 import FeaturedBuild from '../FeaturedBuild';
+import LeadForm from './LeadForm';
 import SocialLinks from './SocialLinks';
 import { AnimatedBoltIcon, GoldCubeIcon, DeWittGLBIcon } from '../Services';
 import './home.css';
@@ -103,7 +104,7 @@ const HomePage = () => {
         </div>
         <div className="nav-actions">
           <Link className="btn btn-ghost" to="/login">Log In</Link>
-          <Link className="btn btn-gold" to="/register">Start Project</Link>
+          <a className="btn btn-gold" href="#contact">Free Preview</a>
         </div>
       </nav>
 
@@ -122,7 +123,7 @@ const HomePage = () => {
             everyone else is serving up. Let us cook!
           </p>
           <div className="hero-cta">
-            <Link className="btn btn-gold btn-lg" to="/register">Start Your Project</Link>
+            <a className="btn btn-gold btn-lg" href="#contact">Get a free homepage preview</a>
             <a className="btn btn-ghost btn-lg" href="#work">See what we cooked</a>
           </div>
         </header>
@@ -199,15 +200,8 @@ const HomePage = () => {
         {/* ── Featured build (existing component) ── */}
         <FeaturedBuild />
 
-        {/* ── Call to action ── */}
-        <section className="cta" data-reveal>
-          <p className="eyebrow">Ready to upgrade?</p>
-          <h2>Let&rsquo;s make something <em>from scratch.</em></h2>
-          <div className="hero-cta">
-            <Link className="btn btn-gold btn-lg" to="/register">Start Your Project</Link>
-            <Link className="btn btn-ghost btn-lg" to="/fit">Try DeWhitt Fit</Link>
-          </div>
-        </section>
+        {/* ── Lead form ── */}
+        <LeadForm />
       </main>
 
       {/* ── Footer ── */}

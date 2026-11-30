@@ -1,12 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import { useAuth } from '../context/AuthContext';
+import LeadsPanel from './admin/LeadsPanel';
 
 function AdminDashboard() {
     const { logout } = useAuth();
     const [clients, setClients] = useState([]);
     const [loading, setLoading] = useState(true);
     const [message, setMessage] = useState('');
+    const [tab, setTab] = useState('leads');
+    const [newLeads, setNewLeads] = useState(0);
 
     useEffect(() => {
         fetchClients();
@@ -64,20 +67,34 @@ function AdminDashboard() {
     };
 
     return (
-        <div style={{ minHeight: '100vh', background: '#0b1121', padding: '40px', color: 'white' }}>
-            <header style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '40px' }}>
+        <div style={{ minHeight: '100vh', background: '#0b1121', padding: 'clamp(16px, 4vw, 40px)', color: 'white' }}>
+            <header style={{ display: 'flex', justifyContent: 'space-between', gap: 16, flexWrap: 'wrap', marginBottom: '28px' }}>
                 <div>
                     <h1 style={{ fontSize: '2rem', margin: 0, color: 'white' }}>Mission <span style={{ color: '#FFD700' }}>Control</span></h1>
-                    <p style={{ color: '#888' }}>Admin Dashboard • Manage Client Projects</p>
+                    <p style={{ color: '#888' }}>Admin Dashboard • Leads and client projects</p>
                 </div>
                 <button onClick={logout} style={{ background: 'transparent', border: '1px solid #334155', color: '#ccc', padding: '10px 20px', borderRadius: '20px' }}>
                     Log Out
                 </button>
             </header>
 
-            {message && <div style={{ background: '#00bdff', color: 'black', padding: '10px', borderRadius: '5px', marginBottom: '20px', fontWeight: 'bold' }}>{message}</div>}
+            <div role="group" aria-label="Admin sections" style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+                {[['leads', 'Leads', newLeads], ['projects', 'Client projects', 0]].map(([value, label, badge]) => (
+                    <button key={value} type="button" onClick={() => setTab(value)} aria-pressed={tab === value}
+                        style={{ padding: '9px 18px', borderRadius: 50, cursor: 'pointer', fontWeight: 700, border: '1px solid ' + (tab === value ? '#FFD700' : '#334155'), background: tab === value ? '#FFD700' : 'transparent', color: tab === value ? '#0b1121' : '#ccc' }}>
+                        {label}
+                        {badge > 0 && <span style={{ marginLeft: 8, background: tab === value ? '#0b1121' : '#FFD700', color: tab === value ? '#FFD700' : '#0b1121', borderRadius: 50, padding: '1px 8px', fontSize: '0.8rem' }} aria-label={`${badge} new`}>{badge}</span>}
+                    </button>
+                ))}
+            </div>
 
-            <div className="glass-card" style={{ padding: '20px', overflowX: 'auto' }}>
+            <div hidden={tab !== 'leads'}>
+                <LeadsPanel onCountNew={setNewLeads} />
+            </div>
+
+            {tab === 'projects' && message && <div style={{ background: '#00bdff', color: 'black', padding: '10px', borderRadius: '5px', marginBottom: '20px', fontWeight: 'bold' }}>{message}</div>}
+
+            {tab === 'projects' && <div className="glass-card" style={{ padding: '20px', overflowX: 'auto' }}>
                 {loading ? <p>Loading clients...</p> : (
                     <table className="admin-table" style={{ width: '100%', borderCollapse: 'collapse' }}>
                         <thead>
@@ -143,7 +160,7 @@ function AdminDashboard() {
                         </tbody>
                     </table>
                 )}
-            </div>
+            </div>}
         </div>
     );
 }
