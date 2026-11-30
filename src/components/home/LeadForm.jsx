@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { getLeadSource } from '../../utils/leadSource';
 
-// The homepage lead form: a free homepage preview for every contractor.
+// The homepage lead form. It only collects enough to start a conversation; the owner
+// reaches out personally and makes the sale (no automated offer or preview).
 // Step 1 asks where they're starting (no website / has a website / just a question),
 // step 2 asks only what that path needs, step 3 is how to reach them.
 // Sends to POST /api/leads (dewhittEngineB/routes/leadRoutes.js); the path and field
@@ -17,8 +18,8 @@ const SEND_TIMEOUT_MS = 70000;
 const SLOW_NOTICE_MS = 6000;
 
 const PATHS = [
-  { value: 'no-site', short: 'No website yet', title: 'I don’t have a website yet', sub: 'We’ll design your first homepage, free.' },
-  { value: 'has-site', short: 'Redesign', title: 'I have one, but it’s not bringing in work', sub: 'We’ll redesign your homepage, free, and show you what’s costing you calls.' },
+  { value: 'no-site', short: 'No website yet', title: 'I don’t have a website yet', sub: 'Let’s get you a site that brings in calls.' },
+  { value: 'has-site', short: 'Has a website', title: 'I have one, but it’s not bringing in work', sub: 'Let’s figure out what’s costing you calls.' },
   { value: 'question', short: 'Question', title: 'I just have a question', sub: 'Ask anything. We’ll answer in plain English.' },
 ];
 
@@ -67,16 +68,6 @@ function requiredErrors(step, v) {
   return e;
 }
 
-// "Tuesday, Dec 2": two business days from now, for the thank-you message.
-function inTwoBusinessDays() {
-  const d = new Date();
-  let added = 0;
-  while (added < 2) {
-    d.setDate(d.getDate() + 1);
-    if (d.getDay() !== 0 && d.getDay() !== 6) added += 1;
-  }
-  return d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' });
-}
 
 const LeadForm = () => {
   const [values, setValues] = useState(EMPTY);
@@ -168,7 +159,6 @@ const LeadForm = () => {
           contact: values.preferredContact,
           phone: values.phone.trim(),
           email: values.email.trim(),
-          due: inTwoBusinessDays(),
         });
         setValues(EMPTY);
         setStep(1);
@@ -225,7 +215,7 @@ const LeadForm = () => {
   );
 
   const pathInfo = PATHS.find((p) => p.value === values.path);
-  const submitLabel = values.path === 'question' ? 'Send my question' : values.path === 'has-site' ? 'Send me my redesign preview' : 'Send me my free preview';
+  const submitLabel = values.path === 'question' ? 'Send my question' : 'Send';
 
   let body;
   if (status === 'sent' && sent) {
@@ -233,11 +223,7 @@ const LeadForm = () => {
     body = (
       <div className="lead-done" role="status">
         <h3 ref={headingRef} tabIndex={-1}>Got it{sent.first ? `, ${sent.first}` : ''}.</h3>
-        {sent.path === 'question' ? (
-          <p>We’ll {how} within one business day.</p>
-        ) : (
-          <p>Your {sent.path === 'has-site' ? 'redesign preview' : 'homepage preview'} is in the works. Look for it by <strong>{sent.due}</strong>. We’ll {how} when it’s ready.</p>
-        )}
+        <p>We’ll {how} within one business day.</p>
         <p>We also sent a confirmation to {sent.email}. Can’t wait? Call or text <a href={PHONE_HREF}>{PHONE}</a>.</p>
         <button type="button" className="lead-link" onClick={() => { setSent(null); setStatus('idle'); }}>Send another request</button>
       </div>
@@ -332,7 +318,7 @@ const LeadForm = () => {
             <div className="lead-field">
               <label htmlFor="lead-email">Email {req}</label>
               <input {...fieldProps('email')} type="email" autoComplete="email" maxLength={254} />
-              <span className="lead-hint">We send your {values.path === 'question' ? 'answer' : 'preview link'} and a confirmation here.</span>
+              <span className="lead-hint">We’ll send a confirmation here.</span>
               {fieldError('email')}
             </div>
             {values.path !== 'question' && (
@@ -368,7 +354,7 @@ const LeadForm = () => {
   return (
     <section className="lead" id="contact" aria-labelledby="lead-title">
       <div className="lead-copy">
-        <h2 id="lead-title">We’ll design your new homepage free. You only pay if you want it.</h2>
+        <h2 id="lead-title">Tell us where you’re at. We’ll take it from there.</h2>
         <p className="lead-talk">
           Rather talk? <a href={PHONE_HREF}>Call or text {PHONE}</a>
         </p>

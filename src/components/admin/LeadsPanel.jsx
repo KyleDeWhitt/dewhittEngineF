@@ -1,5 +1,5 @@
 // Leads tab of the DeWhitt Designs admin dashboard: everyone who sent the homepage
-// "free homepage preview" form, with a pipeline status and private notes for each.
+// contact form, with a pipeline status and private notes for each.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import axios from 'axios';
 
@@ -7,8 +7,8 @@ const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
 const auth = () => ({ headers: { Authorization: `Bearer ${localStorage.getItem('authToken')}` } });
 
 const PATH_LABELS = {
-  'no-site': 'No website: homepage preview',
-  'has-site': 'Has a site: redesign preview',
+  'no-site': 'No website yet',
+  'has-site': 'Has a site, not bringing in work',
   'question': 'Question',
 };
 const CONTACT_LABELS = { text: 'Prefers text', call: 'Prefers a call', email: 'Prefers email' };
@@ -16,8 +16,8 @@ const CONTACT_LABELS = { text: 'Prefers text', call: 'Prefers a call', email: 'P
 const STATUS_COLORS = {
   'New': '#FFD700',
   'Contacted': '#00bdff',
-  'Preview sent': '#c4b5fd',
   'Call booked': '#7dd3fc',
+  'Proposal sent': '#c4b5fd',
   'Won': '#4ade80',
   'Lost': '#64748b',
 };
@@ -88,7 +88,7 @@ function LeadCard({ lead, statuses, onSaved }) {
       </div>
 
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 18px', margin: '12px 0', fontSize: '0.92rem' }}>
-        <a style={link} href={`mailto:${lead.email}?subject=${encodeURIComponent(lead.path === 'question' ? 'Your question - DeWhitt Designs' : 'Your free homepage preview - DeWhitt Designs')}`}>{lead.email}</a>
+        <a style={link} href={`mailto:${lead.email}?subject=${encodeURIComponent(lead.path === 'question' ? 'Your question - DeWhitt Designs' : 'Your website - DeWhitt Designs')}`}>{lead.email}</a>
         {lead.phone && (
           <a style={link} href={`${lead.preferredContact === 'text' ? 'sms' : 'tel'}:${lead.phone.replace(/[^\d+]/g, '')}`}>
             {lead.preferredContact === 'text' ? 'Text ' : 'Call '}{lead.phone}

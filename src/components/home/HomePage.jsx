@@ -104,7 +104,7 @@ const HomePage = () => {
         </div>
         <div className="nav-actions">
           <Link className="btn btn-ghost" to="/login">Log In</Link>
-          <a className="btn btn-gold" href="#contact">Free Preview</a>
+          <a className="btn btn-gold" href="#contact">Get Started</a>
         </div>
       </nav>
 
@@ -123,7 +123,7 @@ const HomePage = () => {
             everyone else is serving up. Let us cook!
           </p>
           <div className="hero-cta">
-            <a className="btn btn-gold btn-lg" href="#contact">Get a free homepage preview</a>
+            <a className="btn btn-gold btn-lg" href="#contact">Get started</a>
             <a className="btn btn-ghost btn-lg" href="#work">See what we cooked</a>
           </div>
         </header>
