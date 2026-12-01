@@ -70,6 +70,7 @@ const EXERCISES = [
         list.map(([name, met]) => ({ name, met, cat: 'Strength', group }))),
     { name: 'Plank', met: 3.0, cat: 'Core' },
     { name: 'Side Plank', met: 3.0, cat: 'Core' },
+    { name: 'Dead Hang', met: 3.0, cat: 'Core' },
     { name: 'Sit-ups', met: 3.8, cat: 'Core', reps: true },
     { name: 'Crunches', met: 3.8, cat: 'Core', reps: true },
     { name: 'Hanging Leg Raise', met: 3.8, cat: 'Core', reps: true },
