@@ -314,8 +314,12 @@ function FoodSection({ date, onChanged }) {
         setSearching(true); setNote('');
         try {
             const r = await axiosInstance.get(`${API_URL}/api/fitness/food-search`, { params: { q: query } });
-            setResults(r.data.results || []);
+            const found = r.data.results || [];
+            setResults(found);
+            const credit = { usda: 'USDA FoodData Central', openfoodfacts: 'Open Food Facts' }[r.data.source];
             if (r.data.error) setNote(r.data.error);
+            else if (!found.length) setNote('No matches \u2014 try simpler words, or type it in below.');
+            else if (credit) setNote(`Values per 100 g \u00B7 food data: ${credit}`);
         } catch (e) { setNote('Search failed \u2014 type macros manually.'); }
         finally { setSearching(false); }
     };
@@ -730,7 +734,11 @@ function Dashboard() {
     const eaten = sel.caloriesConsumed || 0;
     const burned = (sel.workouts || []).reduce((s, w) => s + (Number(w.caloriesBurned) || 0), 0);
     const allowance = profile?.calorieTarget;
-    const remaining = allowance != null ? allowance - eaten + burned : null;
+    // The allowance already includes the exercise the user's activity level assumes, so
+    // only workouts beyond that add to the day (otherwise exercise is counted twice).
+    const exerciseBuiltIn = profile?.exerciseBuiltIn || 0;
+    const extraBurn = Math.max(0, burned - exerciseBuiltIn);
+    const remaining = allowance != null ? allowance - eaten + extraBurn : null;
     const goalLabel = { lose: 'lose fat', build: 'build muscle', maintain: 'maintain', endurance: 'endurance' }[profile?.goalType] || '';
     const lastLift = [...(sel.workouts || [])].reverse().find(w => REPS_EXERCISES.has(w.type))?.type || 'Barbell Squat';
     const smallLink = { fontFamily: FONT, fontSize: '0.85rem', background: 'none', border: 'none', color: T.blue, cursor: 'pointer', textDecoration: 'underline', padding: 2, flexShrink: 0 };
@@ -814,6 +822,11 @@ function Dashboard() {
                                 <span style={{ color: T.inkSoft }}>net <strong style={{ color: '#15803d' }}>{remaining.toLocaleString()} kcal remaining</strong> &mdash; {goalLabel ? `on track to ${goalLabel}` : 'on track'}</span>
                             ) : (
                                 <span style={{ color: T.inkSoft }}>net <strong style={{ color: T.margin }}>{(-remaining).toLocaleString()} kcal over</strong> allowance &mdash; {goalLabel ? `slowing ${goalLabel}` : 'over target'}</span>
+                            )}
+                            {allowance != null && burned > 0 && exerciseBuiltIn > 0 && (
+                                <div style={{ fontSize: '0.8rem', color: T.pencil, marginTop: 4 }}>
+                                    your allowance already counts ~{exerciseBuiltIn.toLocaleString()} kcal/day of exercise for your activity level, so only burn beyond that adds back{extraBurn > 0 ? ` (+${extraBurn.toLocaleString()} today)` : ''}.
+                                </div>
                             )}
                         </div>
                     </div>
